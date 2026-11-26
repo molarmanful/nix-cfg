@@ -125,84 +125,6 @@ in
       };
 
       rules = {
-        "000-allow-claude-api" = {
-          name = "000-allow-claude-api";
-          enabled = true;
-          action = "allow";
-          duration = "always";
-          precedence = true;
-          operator = {
-            type = "list";
-            operand = "list";
-            list = [
-              {
-                type = "regexp";
-                operand = "process.path";
-                sensitive = false;
-                data = "-claude-pasta/bin/pasta(\\.avx2)?$";
-              }
-              {
-                type = "regexp";
-                operand = "dest.host";
-                sensitive = false;
-                data = "(^|\\.)(anthropic\\.com|claude\\.ai|claude\\.com)$";
-              }
-            ];
-          };
-        };
-
-        "001-allow-claude-dns" = {
-          name = "001-allow-claude-dns";
-          enabled = true;
-          action = "allow";
-          duration = "always";
-          precedence = true;
-          operator = {
-            type = "list";
-            operand = "list";
-            list = [
-              {
-                type = "regexp";
-                operand = "process.path";
-                sensitive = false;
-                data = "-claude-pasta/bin/pasta(\\.avx2)?$";
-              }
-              {
-                type = "simple";
-                operand = "dest.port";
-                sensitive = false;
-                data = "53";
-              }
-            ];
-          };
-        };
-
-        "002-deny-claude-unset" = {
-          name = "002-deny-claude-unset";
-          enabled = true;
-          action = "deny";
-          duration = "always";
-          precedence = true;
-          operator = {
-            type = "list";
-            operand = "list";
-            list = [
-              {
-                type = "regexp";
-                operand = "process.path";
-                sensitive = false;
-                data = "-claude-pasta/bin/pasta(\\.avx2)?$";
-              }
-              {
-                type = "regexp";
-                operand = "process.env.CLAUDE_SANDBOX";
-                sensitive = false;
-                data = "^$";
-              }
-            ];
-          };
-        };
-
         "999-allow-non-claude" = {
           name = "999-allow-non-claude";
           enabled = true;
@@ -212,8 +134,8 @@ in
           operator = {
             type = "regexp";
             sensitive = false;
-            operand = "process.env.CLAUDE_SANDBOX";
-            data = "^$";
+            operand = "process.path";
+            data = "^[^=]*$";
           };
         };
       };

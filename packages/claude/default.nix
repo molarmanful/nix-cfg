@@ -13,7 +13,7 @@ let
   claude-bwrap = runCommand "claude-bwrap" { } ''
     install -Dm755 ${bubblewrap}/bin/bwrap $out/bin/bwrap
   '';
-  claude-pasta = runCommand "claude-pasta" { } ''
+  claude-pasta = runCommand "claude=pasta" { } ''
     install -Dm755 ${passt}/bin/pasta $out/bin/pasta
     install -Dm755 ${passt}/bin/pasta.avx2 $out/bin/pasta.avx2
   '';
