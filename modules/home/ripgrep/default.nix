@@ -1,6 +1,6 @@
 {
   programs.ripgrep = {
     enable = true;
-    arguments = [ "--glob=!.git" ];
+    arguments = [ "--glob=!.git --hidden" ];
   };
 }
