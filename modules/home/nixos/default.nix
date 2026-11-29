@@ -35,8 +35,6 @@ in
       mangohud
       protontricks
       lsfg-vk
-      claude
-      python3
     ];
 
     file.".XCompose".source = "${pkgs.keyd}/share/keyd/keyd.compose";
