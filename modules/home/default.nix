@@ -60,9 +60,8 @@ in
     sqlite
     distrobox
     sops
-    claude
-    supercompact
     python3
+    claude
   ];
 
   programs = {
