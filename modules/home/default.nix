@@ -20,10 +20,7 @@ in
 
   home.packages = with pkgs; [
     bashInteractive
-    zip
     xz
-    unzip
-    p7zip
     bat
     repgrep
     fzf
@@ -38,12 +35,9 @@ in
     zstd
     gnupg
     nix-output-monitor
-    nix-du
-    btop
     iotop
     iftop
     strace
-    ltrace
     lsof
     sysstat
     lm_sensors
@@ -55,7 +49,6 @@ in
     fastfetch
     dasel
     bitwarden-cli
-    bws
     age
     sqlite
     distrobox
